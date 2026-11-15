@@ -12,7 +12,7 @@
 		</TITLE>
 	</HEAD>
 	<BODY topmargin='0' leftmargin='0' marginheight='0' marginwidth='0'>
-		<SCRIPT type="text/javascript" src="../../HomeMenuItems.js">
+		<SCRIPT type="text/javascript" src="NMmenu283.js">
 		</SCRIPT>
 		<SCRIPT type="text/javascript">
 			new menu (MENU_ITEMS, MENU_POS1);
@@ -1201,3 +1201,17 @@ followed by<BR>
 		</TABLE>
 	</BODY>
 </HTML>
+<!--
+In Vim, to search for lines starting with # followed by an alphabetic character, excluding lines starting with # followed by a space or |, use:
+vim
+	/^#[A-Za-z]
+This already excludes #  and #| because the next character must be a letter.
+If you want to explicitly exclude them using a negative lookahead:
+vim
+	/^#\%([ |]\)\@![A-Za-z]
+Examples:
+    #Hello → matches
+    #abc → matches
+    # Hello → excluded
+    #|Hello → excluded
+-->

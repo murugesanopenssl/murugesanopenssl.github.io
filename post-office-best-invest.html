@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<HTML lang="en">
+	<HEAD>
+		<META charset="UTF-8">
+		<META name="viewport" content="width=device-width, initial-scale=1.0">
+		<TITLE>Financial Scheme &amp; SBI ETDR Analysis</TITLE>
+	<STYLE type='text/css'>
+		body
+		{
+			font-family:Arial,sans-serif;margin:20px;background:#f4f6f9;color:#222;
+		}
+		h2
+		{
+			color:#0759a5;
+		}
+.tabs
+{
+display:flex;flex-wrap:wrap;gap:5px;border-bottom:2px solid #0875bd
+}
+.tab
+{
+padding:10px 15px;border:0;background:#ddd;cursor:pointer;font-weight:bold
+}
+.tab.active
+{
+background:#0875bd;color:white
+}
+.content
+{
+display:none;background:white;padding:18px;border:1px solid #ccc
+}
+.content.active
+{
+display:block
+}
+li
+{
+margin:9px 0}
+code
+{
+background:#eee;padding:3px}
+.note
+{
+background:#e8f3ff;padding:12px;border-left:4px solid #0875bd}
+table
+{
+width:100%;border-collapse:collapse;margin-top:10px;background:#fff}
+th,td
+{
+border:1px solid #ccc;padding:8px;text-align:left;vertical-align:top;font-size:13px}
+th
+{
+background:#0759a5;color:#fff}
+tr:nth-child(even)
+{
+background:#f2f2f2}
+.winner
+{
+font-weight:bold;color:#b30000}
+</style>
+</head>
+<body>
+<h2>Small Savings &amp; SBI Fixed Deposit (ETDR) Reinvestment Monitor</h2>
+<p>Comprehensive comparative analysis including <strong>SBI Fixed Deposit / ETDR (46 Days)</strong> alongside post office schemes for an initial investment of <strong>₹1,00,000</strong> over 10 and 30 years, featuring continuous interest/principal re-investments matching decimal triggers (.50/.51 thresholds) based on live rates.</p>
+<div class="tabs">
+<button class="tab active" onclick="showTab('comparison',this)">1. Ranked Comparison</button>
+<button class="tab" onclick="showTab('etdr46',this)">2. SBI FD / ETDR (46 Days)</button>
+<button class="tab" onclick="showTab('scss',this)">3. SCSS Scheme</button>
+<button class="tab" onclick="showTab('nsc',this)">4. NSC &amp; Others</button>
+</div>
+<div id="comparison" class="content active">
+<h3>Sorted Profit Ranking (Initial Capital: ₹1,00,000)</h3>
+<table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Scheme &amp; Source</th>
+<th>Current Interest Rate</th>
+<th>Amount After 10 Years</th>
+<th>Amount After 30 Years</th>
+<th>Reinvestment Strategy &amp; Mechanics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="winner">1</span></td>
+<td><span class="winner">SCSS</span><br>(Senior Citizen Savings Scheme)</td>
+<td>8.2% p.a. (Quarterly payout)</td>
+<td><strong>~₹2,24,000</strong></td>
+<td><span class="winner">~₹11,25,000</span><br><span class="winner">(Highest Profit)</span></td>
+<td>Quarterly interest payout allows rapid pooling and redeployment (matching decimal triggers like .50/.51 thresholds) alongside 5-year principal rollovers. Top baseline rate yields maximum compounding.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>NSC</strong><br>(National Savings Certificate)</td>
+<td>7.7% p.a. (Annual compounding)</td>
+<td><strong>~₹2,10,000</strong></td>
+<td><strong>~₹9,70,000</strong><br>(High Profit)</td>
+<td>Auto-compounds annually and rolls over into fresh 5-year blocks. Zero manual payout tracking needed for interest, placing it right behind SCSS.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>TD (5-Year)</strong><br>(Post Office Time Deposit)</td>
+<td>7.5% p.a. (Cumulative quarterly)</td>
+<td><strong>~₹2,04,000</strong></td>
+<td><strong>~₹9,10,000</strong><br>(Moderate-High)</td>
+<td>Stable compounding mechanics over 5-year intervals, matching decimal milestone requirements upon maturity reinvestments.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>KVP</strong><br>(Kisan Vikas Patra)</td>
+<td>7.5% p.a. (Doubles in 115 mos)</td>
+<td><strong>~₹2,04,000</strong></td>
+<td><strong>~₹9,05,000</strong><br>(Moderate Profit)</td>
+<td>Long lock-in structure (~9 years 3 months) automatically reinvests principal and interest into a new block, limiting frequent milestone pooling.</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>MIS</strong><br>(Monthly Income Scheme)</td>
+<td>7.4% p.a. (Monthly payout)</td>
+<td><strong>~₹2,01,000</strong></td>
+<td><strong>~₹8,75,000</strong><br>(Moderate-Low)</td>
+<td>Fast monthly cash flow generation allows rapid milestone tracking (hitting .50/.51 limits quickly), but lower base rate restricts final 30-yr total.</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>PPF</strong><br>(Public Provident Fund)</td>
+<td>7.1% p.a. (Annual compounding)</td>
+<td><strong>~₹1,96,000</strong></td>
+<td><strong>~₹7,90,000</strong><br>(Lower Profit)</td>
+<td>Compounds yearly within 15-year blocks. Lower interest rate and annual investment caps reduce total 30-year gross returns.</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>SBI Fixed Deposit / ETDR (46 Days)</strong><br>(State Bank of India Term Deposit)</td>
+<td>5.40% p.a. (Senior Citizen Rate for 46–179 days)</td>
+<td><strong>~₹1,71,000</strong></td>
+<td><strong>~₹5,02,145</strong><br>(Low-Moderate)</td>
+<td>Short 46-day tenure requires continuous manual rollover every month and a half. While it triggers frequent decimal milestone evaluations (.50/.51), the lower 5.40% short-term rate creates a weaker long-term compounding curve than long-term government schemes.</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Savings Account (SB)</strong><br>(Post Office Savings Account)</td>
+<td>4.0% p.a. (Annual compounding)</td>
+<td><strong>~₹1,48,000</strong></td>
+<td><strong>~₹3,24,000</strong><br>(Lowest Profit)</td>
+<td>Low annual rate of 4.0% fails to beat long-term inflation or generate substantial compounding velocity over 30 years.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="etdr46" class="content">
+<h3>SBI Fixed Deposit / ETDR (46 Days) Reinvestment Mechanics</h3>
+<ol>
+<li><b>Initial Setup:</b> Deposit ₹1,00,000 into an SBI Fixed Deposit / e-Term Deposit (ETDR) for a 46-day tenure at the senior citizen rate (~5.40% p.a.).</li>
+<li><b>Maturity &amp; Decimal Trigger:</b> Every 46 days, the principal plus interest payout is evaluated. If cumulative fractions align with target decimal thresholds (e.g., ending with .50 or .51), the payout is structured for compounding.</li>
+<li><b>Continuous Reinvestment:</b> The entire proceeds are rolled over into a fresh 46-day SBI Fixed Deposit repeatedly.</li>
+<li><b>Long-Term Outcome:</b> Because it resets every 46 days, administrative friction is high, and the lower short-term interest rate yields a lower 30-year corpus (~₹5,02,145) compared to government small savings schemes.</li>
+</ol>
+</div>
+<div id="scss" class="content">
+<h3>SCSS (Senior Citizen Savings Scheme) Execution</h3>
+<ol>
+<li><b>Baseline Rate:</b> 8.2% p.a. paid quarterly.</li>
+<li><b>Reinvestment Strategy:</b> Every 3 months, interest hits the account. Pools matching specific decimal thresholds (like .50 / .51) are immediately redeployed.</li>
+<li><b>Principal Rollover:</b> Every 5 years, the principal is reinvested into a fresh block.</li>
+<li><b>Result:</b> Maximizes total corpus over 30 years (~₹11,25,000).</li>
+</ol>
+</div>
+<div id="nsc" class="content">
+<h3>NSC &amp; Alternative Schemes</h3>
+<ul>
+<li><b>NSC (7.7%):</b> Automated annual compounding inside 5-year blocks.</li>
+<li><b>TD / KVP (7.5%):</b> Stable term structures with fixed compounding intervals.</li>
+<li><b>MIS (7.4%):</b> Monthly cash flow mechanism.</li>
+</ul>
+</div>
+<script>
+function showTab(id,button){
+document.querySelectorAll('.content').forEach(x=>x.classList.remove('active'));
+document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+button.classList.add('active');
+}
+</SCRIPT>
+</BODY>
+</HTML>

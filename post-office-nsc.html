@@ -645,7 +645,7 @@
 										)
 										{
 											//INTEREST=Number((CUR_P-P))+".00";
-											document.write( "<TR><TD valign='top' id='"+P+"' align='left' bgcolor=#00FF00><FONT color='red'>"+P+".00 BEST1 PRINCIPAL SINCE EACH YEAR INTEREST > 0.50 RELATED COUNT IS FOUR TIMES</TD><TD valign='top' align='left' bgcolor='orange'>"+INTEREST.toFixed(2)+"</TD><TD valign='top' align='left'>"+Number((CUR_P).toFixed(0))+".00</TD><TD valign='top' align='left'>"+R+"%</TD></TR>");
+											document.write( "<TR><TD valign='top' id='"+P+"' align='left' bgcolor=#00FF00><FONT color='black'>"+P+".00 BEST1 PRINCIPAL SINCE EACH YEAR INTEREST > 0.50 RELATED COUNT IS FOUR TIMES</TD><TD valign='top' align='left' bgcolor='orange'>"+INTEREST.toFixed(2)+"</TD><TD valign='top' align='left'>"+Number((CUR_P).toFixed(0))+".00</TD><TD valign='top' align='left'>"+R+"%</TD></TR>");
 											// document.write( "<TR><TD valign='top' id='"+P+"' align='left'>"+P+".00</TD><TD valign='top' align='left' bgcolor=orange>"+INTEREST.toFixed(2)+"</TD><TD valign='top' align='left' bgcolor=orange>"+Number((CUR_P).toFixed(0))+".00</TD><TD valign='top' align='left'>"+R+"%</TD></TR>");
 										}
 										else if(
@@ -2418,7 +2418,7 @@
 										{
 											//INTEREST=Number((CUR_P-P))+".00";
 											// if( -1 != (""+INTEREST.toFixed(2)).indexOf(".50") )
-											document.write( "<TR><TD valign='top' id='"+P+"' align='left' bgcolor=red>"+P+".00 DO NOT USE THIS PRINCIPAL, SINCE EACH YEAR INTEREST &gt; .50 RELATED RELATED COUNT IS LESS THAN FOUR TIMES.</TD><TD valign='top' align='left' bgcolor=red>"+INTEREST.toFixed(2)+"</TD><TD valign='top' align='left'>"+Number((CUR_P).toFixed(0))+".00</TD><TD valign='top' align='left'>"+R+"%</TD></TR>");
+											document.write( "<TR><TD valign='top' id='"+P+"' align='left' bgcolor=red>"+P+".00 DO NOT USE THIS PRINCIPAL, SINCE EACH YEAR INTEREST &lt; .50 RELATED COUNT IS LESS THAN FOUR TIMES.</TD><TD valign='top' align='left' bgcolor=red>"+INTEREST.toFixed(2)+"</TD><TD valign='top' align='left'>"+Number((CUR_P).toFixed(0))+".00</TD><TD valign='top' align='left'>"+R+"%</TD></TR>");
 										}
 										if( 150000 == P )
 										{

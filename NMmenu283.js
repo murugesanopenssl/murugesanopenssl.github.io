@@ -438,7 +438,7 @@ function MainPageHomeLoadContent( event, htmlFileName )
 	};
 	xhr.onerror = function()
 	{
-		alert( "Request error occurred." );
+		alert( "Request error1 occurred." );
 	};
 	xhr.send();
 }
@@ -807,12 +807,23 @@ function MainPageHomeLoadContent( event, htmlFileName )
 				};
 				xhr.onerror = function () {
 					console.error("XHR error occurred");
-					alert("Request error occurred.");
+					alert("Request error2 occurred.");
 				};
 				xhr.send();
 			}
 			function loadHomeContent( event, htmlFileName )
 			{
+				if (event)
+				{
+					event.preventDefault();
+				}
+
+				// C drive / local file mode
+				if (window.location.protocol === "file:")
+				{
+					window.location.href = htmlFileName;
+					return;
+				}
 				console.log("=== loadHomeContent called ===");
 				console.log("Loading file:", htmlFileName );
 				if( "HandleBankAMB.html" == htmlFileName )
@@ -920,6 +931,7 @@ function MainPageHomeLoadContent( event, htmlFileName )
 								script.remove();
 							});
 							mainContent.innerHTML = content;
+							/*
 							mainContent.querySelectorAll("SCRIPT").forEach(function(script) {
 								const newScript = document.createElement("SCRIPT");
 								newScript.type = "text/javascript";
@@ -927,6 +939,7 @@ function MainPageHomeLoadContent( event, htmlFileName )
 								newScript.setAttribute("data-loaded-page","true");
 								document.body.appendChild(newScript);
 							});
+							*/
 							var tempDiv = document.createElement('div');
 							tempDiv.innerHTML = content;
 							var scripts = tempDiv.querySelectorAll('script');
@@ -1265,7 +1278,16 @@ function MainPageHomeLoadContent( event, htmlFileName )
 				xhr.onerror = function()
 				{
 					console.error("XHR error occurred");
-					alert("Request error occurred.");
+					console.error("Requested URL:", url);
+					console.error("Ready State:", xhr.readyState);
+					console.error("Status:", xhr.status);
+					console.error("Response URL:", xhr.responseURL);
+
+					alert(
+						"Request error3 occurred.\n" +
+						"URL: " + url + "\n" +
+						"Status: " + xhr.status
+					);
 				};
 				console.log("Sending XHR request...");
 				xhr.send();
@@ -1340,7 +1362,7 @@ function MainPageHomeLoadContent( event, htmlFileName )
 				};
 				xhr.onerror = function()
 				{
-					alert( "Request error occurred." );
+					alert( "Request error4 occurred." );
 				};
 				xhr.send();
 			}
