@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<HTML lang="en">
+	<HEAD>
+		<META CHARSET='UTF-8'>
+	</HEAD>
+	<script type='text/javascript'>
+	function addState()
+	{
+		var selectedState =
+			document.getElementById("stateSelect").value;
+		var table = document.getElementById("stateTable");
+		var rows = table.getElementsByTagName("tr");
+		if (selectedState === "") return;
+		for (var i = 1; i < rows.length; i++)
+		{
+			var stateName =
+				rows[i].cells[0].textContent.trim();
+			if (selectedState === "All" ||
+				stateName === selectedState)
+			{
+				rows[i].style.display = "";
+			}
+		}
+		document.getElementById("stateSelect").selectedIndex = 0;
+	}
+	window.onload = function() {
+		var defaultStates = [
+			"Tamil Nadu",
+			"Karnataka",
+			"Kerala",
+			"Andhra Pradesh",
+			"Telangana",
+			"Jammu and Kashmir",
+			"Goa",
+			"Assam",
+			"Puducherry"
+		];
+		var table = document.getElementById("stateTable");
+		var rows = table.getElementsByTagName("tr");
+		for (var i = 1; i < rows.length; i++)
+		{
+			var stateName = rows[i].cells[0].textContent.trim();
+			rows[i].style.display = defaultStates.includes(stateName) ? "" : "none";
+		}
+	};
+	</SCRIPT>
+<BODY TOPMARGIN='0' LEFTMARGIN='0' MARGINHEIGHT='0' MARGINWIDTH='0'>
+<!--
+		<DIV style="margin-bottom:12px;">
+			<LABEL for="stateSelect"><B>Add State / Union Territory:</B></LABEL>
+			<SELECT id="stateSelect" onchange="addState()" style="padding:7px;width:250px;max-width:100%;">
+				<OPTION value="">Select State / UT</OPTION>
+				<OPTION value="Delhi">Delhi</OPTION>
+				<OPTION value="Tamil Nadu">Tamil Nadu</OPTION>
+				<OPTION value="Karnataka">Karnataka</OPTION>
+				<OPTION value="Kerala">Kerala</OPTION>
+				<OPTION value="Andhra Pradesh">Andhra Pradesh</OPTION>
+				<OPTION value="Telangana">Telangana</OPTION>
+				<OPTION value="Jammu and Kashmir">Jammu and Kashmir</OPTION>
+				<OPTION value="Goa">Goa</OPTION>
+				<OPTION value="Assam">Assam</OPTION>
+				<OPTION value="Puducherry">Puducherry</OPTION>
+				<OPTION value="All">All States / Union Territories</OPTION>
+			</SELECT>
+		</DIV>
+-->
+		<PRE>Mobile SMS and Google Pay (GPay) – Issue and Resolution
+<B><U>1. SMS Sending Issue</U></B>
+	From Tue 01-Sep-2026, my mobile phone had the following settings:
+		Settings =&gt; Messages =&gt; Settings =&gt; More settings =&gt; Text messages =&gt; Message Centre
+	The Message Centre number was:
+		<FONT color='red'><B>+91 9448099997</B></FONT>
+	Due to this setting, I was unable to send SMS messages from my mobile phone until Sat 28-Nov-2026.
+<B><U>2. Google Pay (GPay) – Bank Account and UPI ID Issue</U></B>
+	When I opened Google Pay (GPay) and clicked my profile picture at the top-right corner, I noticed the following:
+		My bank account was linked to the UPI ID <B>mynumber@okaxis</B> instead of <B>mynumber@okMyBank</B>.
+		Under UPI IDs, my bank was showing a <B>Trip to activate</B> option.
+	When I tried to activate my bank, my mobile phone was unable to send the required SMS for approximately one month.
+	As a result, I could use only the <B>okaxis</B> UPI ID and could not activate or use my bank's own UPI ID.
+<B><U>3. Message Centre Number Changed</U></B>
+	On Sun 29-Nov-2026, I changed the Message Centre number.
+		<FONT color='red'><B><U>Previous number: +91 9448099997</U></B></FONT>
+		<FONT color='violet'><B><U>Valid BSNL Message Centre number: +91 9442099997</U></B></FONT>
+<B><U>4. Final Resolution</U></B>
+	After changing the Message Centre number:
+		I successfully activated my bank's UPI ID.
+		I successfully disabled all the other three UPI IDs.
+	<FONT color='red'><B><U>01) AXIS: Disabled the UPI ID associated with my default bank account in GPay. This UPI ID was in use from Tue 01-Sep-2026 till Sun 29-Nov-2026.</U></B></FONT>
+	02) ICICI: UPI ID disabled in GPay.
+	03) HDFC: UPI ID disabled in GPay.
+<B><U>The issue was resolved successfully on Sun 29-Nov-2026.</U></B></PRE>
+		<TABLE border='1' style='width:100%;'>
+			<TR>
+				<TD valign='top' align='left'>
+					S.No
+				</TD>
+				<TD valign='top' align='left'>
+					State/Union Territory name (sorted)
+				</TD>
+				<TD valign='top' align='left'>
+					State/Union Territory
+				</TD>
+				<TD valign='top' align='left'>
+					BSNL Message Centre Number
+				</TD>
+			</TR>
+			<TR style='background-color:pink;color:black;'>
+				<TD valign='top' align='left'>
+					01
+				</TD>
+				<TD valign='top' align='left'>
+					Andaman and Nicobar Islands
+				</TD>
+				<TD valign='top' align='left' style='background-color:#DCEBFA;color:#174A7E;'>
+					<B>Union territory</B>
+				</TD>
+				<TD valign='top' align='left'>
+					+91 9434099997
+				</TD>
+			</TR>
+			<TR>
+				<TD valign='top' align='left'>
+					01
+				</TD>
+				<TD valign='top' align='left'>
+					Andhra Pradesh
+				</TD>
+				<TD valign='top' align='left' style='background-color:#E2F0D9;color:#375623;'>
+					State
+				</TD>
+				<TD valign='top' align='left'>
+					+91 9442009997
+				</TD>
+			</TR>
+			<TR>
+				<TD valign='top' align='left'>
+					02
+				</TD>
+				<TD valign='top' align='left'>
+					Arunachal Pradesh
+				</TD>
+				<TD valign='top' align='left' style='background-color:#E2F0D9;color:#375623;'>
+					State
+				</TD>
+				<TD valign='top' align='left'>
+					+91 9434099997
+				</TD>
+			</TR>
+			<TR>
+				<TD valign='top' align='left'>
+					03
+				</TD>
+				<TD valign='top' align='left'>
+					Assam
+				</TD>
+				<TD valign='top' align='left' style='background-color:#E2F0D9;color:#375623;'>
+					State
+				</TD>
+				<TD valign='top' align='left'>
+					+91 9434099997
+				</TD>
+			</TR>
+			<TR>
+				<TD valign='top' align='left'>
+					04
+				</TD>
+				<TD valign='top' align='left'>
+					Bihar
+				</TD>
+				<TD valign='top' align='left' style='background-color:#E2F0D9;color:#375623;'>
+					State
+				</TD>
+				<TD valign='top' align='left'>
+					+91 9434099997
+				</TD>
+			</TR>
+			<TR style='background-color:pink;color:black;'>
+				<TD valign='top' align='left'>
+					02
+				</TD>
+				<TD valign='top' align='left'>
+					Chandigarh
+				</TD>
+				<TD valign='top' align='left' style='background-color:#DCEBFA;color:#174A7E;'>
+					<B>Union territory</B>
+				</TD>
+				<TD valign='top' align='left'>
+					+91 9417099997
+				</TD>
+			</TR>
+			<TR>
+				<TD valign='top' align='left'>
+					05
+				</TD>
+				<TD valign='top' align='left'>
+					Chhattisgarh
+				</TD>
+				<TD valign='top' align='left' style='background-color:#E2F0D9;color:#375623;'>
+					State
+				</TD>
+				<TD valign='top' align='left'>
+					+91 9422099997
+				</TD>
+			</TR>
+			<TR style='background-color:pink;color:black;'>
+				<TD valign='top' align='left'>
+					03
+				</TD>
+				<TD valign='top' align='left'>
+					Dadra and Nagar Haveli and Daman and Diu
+				</TD>
+				<TD valign='top' align='left' style='background-color:#DCEBFA;color:#174A7E;'>
+					<B>Union territory</B>
+				</TD>
+				<TD valign='top' align='left'>
+					+91 9422099997
+				</TD>
+			</TR>
+			<TR style='background-color:pink;color:black;'>
+				<TD valign='top' align='left'>
+					04
+				</TD>
+				<TD valign='top' align='left'>
+					Delhi
+				</TD>
+				<TD valign='top' align='left' style='background-color:#DCEBFA;color:#174A7E;'>
+					National Capital Territory (NCT)
+				</TD>
+				<TD valign='top' align='left'>
+					+91 9417099997
+				</TD>
+			</TR>
+			<TR>
+				<TD valign='top' align='left'>
+					06
+				</TD>
+				<TD valign='top' align='left'>
+					Goa
+				</TD>
+				<TD valign='top' align='left' style='background-color:#E2F0D9;color:#375623;'>
+					State
+				</TD>
+				<TD valign='top' align='left'>
+					+91 9422099997
+				</TD>
+			</TR>
+			<TR>
+				<TD valign='top' align='left'>
+					07
+				</TD>
+				<TD valign='top' align='left'>
+					Gujarat
+				</TD>
+				<TD valign='top' align='left' style='background-color:#E2F0D9;color:#375623;'>
+					State
+				</TD>
+				<TD valign='top' align='left'>
+					+91 9422099997
+				</TD>
+			</TR>
+			<TR>
+				<TD valign='top' align='left'>
+					08
+				</TD>
+				<TD valign='top' align='left'>
+					Haryana
+				</TD>
+				<TD valign='top' align='left' style='background-color:#E2F0D9;color:#375623;'>
+					State
+				</TD>
+				<TD valign='top' align='left'>
+					+91 9417099997
+				</TD>
+			</TR>
+			<TR>
+				<TD valign='top' align='left'>
+					09
+				</TD>
+				<TD valign='top' align='left'>
+					Himachal Pradesh
+				</TD>
+				<TD valign='top' align='left' style='background-color:#E2F0D9;color:#375623;'>
+					State
+				</TD>
+				<TD valign='top' align='left'>
+					+91 9417099997
+				</TD>
+			</TR>
+			<TR style='background-color:pink;color:black;'>
+				<TD valign='top' align='left'>
+					05
+				</TD>
+				<TD valign='top' align='left'>
+					Jammu and Kashmir
+				</TD>
+				<TD valign='top' align='left' style='background-color:#DCEBFA;color:#174A7E;'>
+					<B>Union territory</B>
+				</TD>
+				<TD valign='top' align='left'>
+					+91 9417099997
+				</TD>
+			</TR>
+			<TR>
+				<TD valign='top' align='left'>
+					10
+				</TD>
+				<TD valign='top' align='left'>
+					Jharkhand
+				</TD>
+				<TD valign='top' align='left' style='background-color:#E2F0D9;color:#375623;'>
+					State
+				</TD>
+				<TD valign='top' align='left'>
+					+91 9434099997
+				</TD>
+			</TR>
+			<TR>
+				<TD valign='top' align='left'>
+					11
+				</TD>
+				<TD valign='top' align='left'>
+					Karnataka
+				</TD>
+				<TD valign='top' align='left' style='background-color:#E2F0D9;color:#375623;'>
+					State
+				</TD>
+				<TD valign='top' align='left'>
+					+91 9442099997
+				</TD>
+			</TR>
+			<TR>
+				<TD valign='top' align='left'>
+					12
+				</TD>
+				<TD valign='top' align='left'>
+					Kerala
+				</TD>
+				<TD valign='top' align='left' style='background-color:#E2F0D9;color:#375623;'>
+					State
+				</TD>
+				<TD valign='top' align='left'>
+					+91 9442099997
+				</TD>
+			</TR>
+			<TR>
+				<TD valign='top' align='left'>
+					13
+				</TD>
+				<TD valign='top' align='left'>
+					Madhya Pradesh
+				</TD>
+				<TD valign='top' align='left' style='background-color:#E2F0D9;color:#375623;'>
+					State
+				</TD>
+				<TD valign='top' align='left'>
+					+91 9422099997
+				</TD>
+			</TR>
+			<TR>
+				<TD valign='top' align='left'>
+					14
+				</TD>
+				<TD valign='top' align='left'>
+					Maharashtra
+				</TD>
+				<TD valign='top' align='left' style='background-color:#E2F0D9;color:#375623;'>
+					State
+				</TD>
+				<TD valign='top' align='left'>
+					+91 9422099997
+				</TD>
+			</TR>
+			<TR>
+				<TD valign='top' align='left'>
+					15
+				</TD>
+				<TD valign='top' align='left'>
+					Manipur
+				</TD>
+				<TD valign='top' align='left' style='background-color:#E2F0D9;color:#375623;'>
+					State
+				</TD>
+				<TD valign='top' align='left'>
+					+91 9434099997
+				</TD>
+			</TR>
+			<TR>
+				<TD valign='top' align='left'>
+					16
+				</TD>
+				<TD valign='top' align='left'>
+					Meghalaya
+				</TD>
+				<TD valign='top' align='left' style='background-color:#E2F0D9;color:#375623;'>
+					State
+				</TD>
+				<TD valign='top' align='left'>
+					+91 9434099997
+				</TD>
+			</TR>
+			<TR>
+				<TD valign='top' align='left'>
+					17
+				</TD>
+				<TD valign='top' align='left'>
+					Mizoram
+				</TD>
+				<TD valign='top' align='left' style='background-color:#E2F0D9;color:#375623;'>
+					State
+				</TD>
+				<TD valign='top' align='left'>
+					+91 9434099997
+				</TD>
+			</TR>
+			<TR>
+				<TD valign='top' align='left'>
+					18
+				</TD>
+				<TD valign='top' align='left'>
+					Nagaland
+				</TD>
+				<TD valign='top' align='left' style='background-color:#E2F0D9;color:#375623;'>
+					State
+				</TD>
+				<TD valign='top' align='left'>
+					+91 9434099997
+				</TD>
+			</TR>
+			<TR>
+				<TD valign='top' align='left'>
+					19
+				</TD>
+				<TD valign='top' align='left'>
+					Odisha
+				</TD>
+				<TD valign='top' align='left' style='background-color:#E2F0D9;color:#375623;'>
+					State
+				</TD>
+				<TD valign='top' align='left'>
+					+91 9434099997
+				</TD>
+			</TR>
+			<TR>
+				<TD valign='top' align='left'>
+					20
+				</TD>
+				<TD valign='top' align='left'>
+					Punjab
+				</TD>
+				<TD valign='top' align='left' style='background-color:#E2F0D9;color:#375623;'>
+					State
+				</TD>
+				<TD valign='top' align='left'>
+					+91 9417099997
+				</TD>
+			</TR>
+			<TR>
+				<TD valign='top' align='left'>
+					21
+				</TD>
+				<TD valign='top' align='left'>
+					Rajasthan
+				</TD>
+				<TD valign='top' align='left' style='background-color:#E2F0D9;color:#375623;'>
+					State
+				</TD>
+				<TD valign='top' align='left'>
+					+91 9417099997
+				</TD>
+			</TR>
+			<TR>
+				<TD valign='top' align='left'>
+					22
+				</TD>
+				<TD valign='top' align='left'>
+					Sikkim
+				</TD>
+				<TD valign='top' align='left' style='background-color:#E2F0D9;color:#375623;'>
+					State
+				</TD>
+				<TD valign='top' align='left'>
+					+91 9434099997
+				</TD>
+			</TR>
+			<TR>
+				<TD valign='top' align='left'>
+					23
+				</TD>
+				<TD valign='top' align='left'>
+					Tamil Nadu
+				</TD>
+				<TD valign='top' align='left' style='background-color:#E2F0D9;color:#375623;'>
+					State
+				</TD>
+				<TD valign='top' align='left'>
+					+91 9442099997
+				</TD>
+			</TR>
+			<TR>
+				<TD valign='top' align='left'>
+					24
+				</TD>
+				<TD valign='top' align='left'>
+					Telangana
+				</TD>
+				<TD valign='top' align='left' style='background-color:#E2F0D9;color:#375623;'>
+					State
+				</TD>
+				<TD valign='top' align='left'>
+					+91 9442099997
+				</TD>
+			</TR>
+			<TR>
+				<TD valign='top' align='left'>
+					25
+				</TD>
+				<TD valign='top' align='left'>
+					Tripura
+				</TD>
+				<TD valign='top' align='left' style='background-color:#E2F0D9;color:#375623;'>
+					State
+				</TD>
+				<TD valign='top' align='left'>
+					+91 9434099997
+				</TD>
+			</TR>
+			<TR>
+				<TD valign='top' align='left'>
+					26
+				</TD>
+				<TD valign='top' align='left'>
+					Uttar Pradesh (East and West)
+				</TD>
+				<TD valign='top' align='left' style='background-color:#E2F0D9;color:#375623;'>
+					State
+				</TD>
+				<TD valign='top' align='left'>
+					+91 9417099997
+				</TD>
+			</TR>
+			<TR>
+				<TD valign='top' align='left'>
+					27
+				</TD>
+				<TD valign='top' align='left'>
+					Uttarakhand
+				</TD>
+				<TD valign='top' align='left' style='background-color:#E2F0D9;color:#375623;'>
+					State
+				</TD>
+				<TD valign='top' align='left'>
+					+91 9417099997
+				</TD>
+			</TR>
+			<TR>
+				<TD valign='top' align='left'>
+					28
+				</TD>
+				<TD valign='top' align='left'>
+					West Bengal
+				</TD>
+				<TD valign='top' align='left' style='background-color:#E2F0D9;color:#375623;'>
+					State
+				</TD>
+				<TD valign='top' align='left'>
+					+91 9434099997
+				</TD>
+			</TR>
+			<TR style='background-color:pink;color:black;'>
+				<TD valign='top' align='left'>
+					06
+				</TD>
+				<TD valign='top' align='left'>
+					Ladakh
+				</TD>
+				<TD valign='top' align='left' style='background-color:#DCEBFA;color:#174A7E;'>
+					<B>Union territory</B>
+				</TD>
+				<TD valign='top' align='left'>
+					+91 9442099997
+				</TD>
+			</TR>
+			<TR style='background-color:pink;color:black;'>
+				<TD valign='top' align='left'>
+					07
+				</TD>
+				<TD valign='top' align='left'>
+					Lakshadweep
+				</TD>
+				<TD valign='top' align='left' style='background-color:#DCEBFA;color:#174A7E;'>
+					<B>Union territory</B>
+				</TD>
+				<TD valign='top' align='left'>
+					+91 9442099997
+				</TD>
+			</TR>
+			<TR style='background-color:pink;color:black;'>
+				<TD valign='top' align='left'>
+					08
+				</TD>
+				<TD valign='top' align='left'>
+					Puducherry
+				</TD>
+				<TD valign='top' align='left' style='background-color:#DCEBFA;color:#174A7E;'>
+					<B>Union territory</B>
+				</TD>
+				<TD valign='top' align='left'>
+					+91 9442099997
+				</TD>
+			</TR>
+		</TABLE>
+	</BODY>
+</HTML>
