@@ -910,8 +910,10 @@ let EachCountryEconomy = [
 	[ "Tuvalu", "0000.000058", "Oceania" ],
 ];
 let INR_DATA = [
-	[ "07-Oct-2026", "01", "96.435000" ],
-	[ "30-Sep-2026", "01", "95.915000" ],
+	[ "23-Nov-2026", "01", "92682.500" ],
+	[ "19-Nov-2026", "01", "93460.800" ],
+	[ "17-Nov-2026", "01", "93942.100" ],
+	[ "25-Sep-2026", "01", "96.040600" ],
 	[ "31-Aug-2026", "01", "95.398200" ],
 	[ "31-Jul-2026", "01", "95.621900" ],
 	[ "24-Jul-2026", "01", "96.825600" ],
@@ -1077,6 +1079,10 @@ let INR_DATA = [
 			document.write( "<TR bgcolor='red' style='color:black;'>");
 		}
 		else if( lowest_dollar == INR_DATA[i][2] )
+		{
+			document.write( "<TR bgcolor='#0xffff0' style='color:black;'>");
+		}
+		else if ( "23-Nov-2026" == INR_DATA[i][0])
 		{
 			document.write( "<TR bgcolor='#0xffff0' style='color:black;'>");
 		}
