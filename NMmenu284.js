@@ -1184,6 +1184,7 @@ function MainPageHomeLoadContent( event, htmlFileName )
 								"attibele-to-vijayanagar-bus-stops-intermediate-metro.html": ["Bengaluru Attibele to Vijayanagar BMTC"],
 								"2-wheeler-4-wheeler-rank.html": ["Vehicle rankings amount", "Vehicle Cost Rankings"],
 								"my-location.html": ["Vehicle rankings amount", "Display my location"],
+								"Travel_Checklist.html": ["Items to take when travelling", "Travel check list"],
 								"my-gold-loan.html": ["Apply gold loan only at SBI/banks", "SBI/Bank Gold Loans Only"],
 								"vegetables-health.html": ["Vegetables & Health", "Vegetables & Health Guide"],
 								"remove-blockages-kitchen-pvc-outflow-pipe.html": ["Kitchen Drain Fix", "Kitchen Drain Fixes"],
@@ -1973,6 +1974,9 @@ function MainPageHomeLoadContent( event, htmlFileName )
 		<SPAN class="nav-arrow">&gt;</SPAN>
 	</A>
 	<UL class="submenu">
+		<LI>
+			<A href="#" onclick="javascript:loadHomeContent( event, 'Travel_Checklist.html' );" class="nav-link">Travel check list</A>
+		</LI>
 		<!-- Location -->
 		<LI class="nav-item">
 			<A href="#" class="nav-link">Location <SPAN class="nav-arrow">&gt;</SPAN></A>
