@@ -1227,6 +1227,7 @@ function MainPageHomeLoadContent( event, htmlFileName )
 								"../my-income-spending.html": ["MY INCOME SPENDING"],
 								"../sbi-rewards-points.html": ["MY SBI REWARD POINTS"],
 								"../my-father-property-tax.html": ["MY FATHER PROPERTY TAX"],
+								"../to-my-father-finance-help.html": ["MY FATHER HOUSE REPAIR"],
 								"../saved-amt-total.html": ["MY SAVED AMT"],
 								"../recharge-mobile.html": ["Recharge mobile"],
 								"../NM_ETDR_AMOUNT.html": ["ND ETDR SBI"],
@@ -1296,6 +1297,10 @@ function MainPageHomeLoadContent( event, htmlFileName )
 			}
 			function DispIndx( tdcolor )
 			{
+				if( 'undefined' == typeof tdcolor )
+				{
+					tdcolor="valign='top' align='right'";
+				}
 				if( 'undefined' == typeof indx )
 				{
 						indx=0;
@@ -2263,6 +2268,11 @@ function MainPageHomeLoadContent( event, htmlFileName )
 					</A>
 					<UL class="submenu">
 						${ "127.0.0.1" === window.location.hostname ?`
+							<LI>
+								<A href="#" onclick="loadHomeContent(event, '../to-my-father-finance-help.html');" class="nav-link">
+									MY FATHER HOUSE REPAIR
+								</A>
+							</LI>
 							<LI>
 								<A href="#" onclick="loadHomeContent(event, '../saved-amt-total.html');" class="nav-link">
 									MY SAVED AMT
