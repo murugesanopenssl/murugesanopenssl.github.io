@@ -3,54 +3,300 @@
 	<HEAD>
 		<META CHARSET="UTF-8">
 		<TITLE>Exercise</TITLE>
+		<STYLE type='text/css'>
+			BODY
+			{
+				margin: 0;
+			}
+			TABLE
+			{
+				width: 100%;
+				border-collapse: collapse;
+			}
+			TH, TD
+			{
+				border: 1px solid black;
+				padding: 4px;
+			}
+			TH
+			{
+				background-color: #eeeeee;
+			}
+			.TotalTime
+			{
+				background-color: #00ff00;
+				font-weight: bold;
+			}
+			.Weight
+			{
+				background-color: red;
+				color: white;
+			}
+			.MonthSelection
+			{
+				padding: 5px;
+				font-size: 15px;
+			}
+		</STYLE>
 	</HEAD>
-	<BODY TOPMARGIN="0" LEFTMARGIN="0" MARGINHEIGHT="0" MARGINWIDTH="0">
-		<TABLE border="1" style="width:100%;border-collapse:collapse;">
+	<BODY>
+		<TABLE>
+			<TR>
+				<TH colspan="7" align="center">
+					<A href='index.html'>Home page</A> =&gt; Utility =&gt; Exercise
+				</TH>
+			</TR>
+		</TABLE>
+		<TABLE>
+			<TR>
+				<TD colspan="7">
+					Month:
+					<SELECT id="MonthSelection" class="MonthSelection" onchange="DisplayData();"></SELECT>
+					<BR>
+					Total Exercise Time:
+					<BR>
+					<SPAN id="TotalExerciseTime" class="TotalTime">00:00:00</SPAN>
+					<BR>
+					Exercise time per day:
+					<BR>
+					<SPAN id="ExerciseTimePerDay" class="TotalTime">00:00:00</SPAN>
+					<BR>
+					<SPAN style="font-size:small;color:gray;">Hours : Minutes : Seconds</SPAN>
+				</TD>
+			</TR>
+		</TABLE>
+		<TABLE>
 			<TR>
 				<TH valign='top' align='right'>Ddd dd-Mmm-YYYY</TH>
 				<TH valign='top' align='right'>Walking AM</TH>
 				<TH valign='top' align='right'>Walking PM</TH>
 				<TH valign='top' align='right'>Washing cloth</TH>
-				<TH valign='top' align='right'>Exercise time (HH:MM:SS)
-				</TH>
+				<TH valign='top' align='right'>Exercise time (HH:MM:SS)</TH>
+				<TH valign='top' align='right'>Approx weight (KG)</TH>
+				<TH valign='top' align='right'>Comments at Morning weight (KG)</TH>
 			</TR>
-			<TR>
-				<TD valign='top' align='right'>Tue 15-Dec-2026</TD>
-				<TD valign='top' align='right'>
-					27:39 minutes AM
-				</TD>
-				<TD valign='top' align='right'></TD>
-				<TD valign='top' align='right'>
-					Around 15:00 to 20:00 minutes
-				</TD>
-				<TD valign='top' align='right' style='background-color:#00ff00;'>
-					<A title='zero hour'>00</A>:<A title='42 minutes'>42</A>:<A title='thirty nine seconds'>39</A> to <A title='zero hour'>00</A>:<A title='47 minutes'>47</A>:<A title='thirty nine seconds'>39</A>
-				</TD>
-			</TR>
-			<TR>
-				<TD valign='top' align='right'>Mon 14-Dec-2026</TD>
-				<TD valign='top' align='right'>
-					46:00 minutes AM
-				</TD>
-				<TD valign='top' align='right'></TD>
-				<TD valign='top' align='right'>
-					14:00 minutes PM
-				</TD>
-				<TD valign='top' align='right'>
-					<FONT color='red'><A title='1 hour'>01</A></FONT>:<A title='five minutes'>00</A>:<A title='0 seconds'>00</A>
-				</TD>
-			</TR>
-			<TR>
-				<TD valign='top' align='right'>Sun 13-Dec-2026</TD>
-				<TD valign='top' align='right'>46:00 minutes AM</TD>
-				<TD valign='top' align='right'>
-				</TD>
-				<TD valign='top' align='right'>
-				</TD>
-				<TD valign='top' align='right'>
-					00:46:00
-				</TD>
-			</TR>
+			<TBODY id="ExerciseData"></TBODY>
 		</TABLE>
+		<SCRIPT type='text/javascript'>
+			const ExerciseRecords = [
+				{
+					Date: "18-Dec-2026",
+					WalkingAM: "00:00 minutes AM",
+					WalkingPM: "00:00 minutes PM",
+					WashingCloth: "00:00 minutes AM",
+					ExerciseTime: "00:00:00",
+					Weight: "",
+					Comments: ""
+				},
+				{
+					Date: "17-Dec-2026",
+					WalkingAM: "31:35 minutes AM",
+					WalkingPM: "00:00 minutes PM",
+					WashingCloth: "40:00 minutes AM",
+					ExerciseTime: "01:11:00",
+					Weight: "",
+					Comments: ""
+				},
+				{
+					Date: "16-Dec-2026",
+					WalkingAM: "25:08 minutes AM",
+					WalkingPM: "13:50 minutes PM",
+					WashingCloth: "39:00 minutes AM",
+					ExerciseTime: "01:17:58",
+					Weight: "96.20",
+					Comments: "Before tea and breakfast\nTea using Sugar Free Sweetener Tablets"
+				},
+				{
+					Date: "15-Dec-2026",
+					WalkingAM: "27:39 minutes AM",
+					WalkingPM: "",
+					WashingCloth: "Around 15:00 to 20:00 minutes",
+					ExerciseTime: "00:42:39 to 00:47:39",
+					Weight: "",
+					Comments: ""
+				},
+				{
+					Date: "14-Dec-2026",
+					WalkingAM: "46:00 minutes AM",
+					WalkingPM: "14:00 minutes PM",
+					WashingCloth: "",
+					ExerciseTime: "01:00:00",
+					Weight: "",
+					Comments: ""
+				},
+				{
+					Date: "13-Dec-2026",
+					WalkingAM: "46:00 minutes AM",
+					WalkingPM: "",
+					WashingCloth: "",
+					ExerciseTime: "00:46:00",
+					Weight: "",
+					Comments: ""
+				}
+			];
+			function CalculateExerciseTimePerDay()
+			{
+				const SelectedMonth = document.getElementById("MonthSelection").value;
+				const StartDate = ExerciseRecords.reduce((Minimum, Record) => {
+					const DateValue = GetDateObject(Record.Date);
+					return DateValue < Minimum ? DateValue : Minimum;
+				}, GetDateObject(ExerciseRecords[0].Date));
+				const Today = new Date();
+				Today.setHours(0, 0, 0, 0);
+				const MonthEnd = GetDateObject(GetLastDateOfMonth(SelectedMonth));
+				const EndDate = MonthEnd < Today ? MonthEnd : Today;
+				const TotalDays = Math.max(1, Math.floor((EndDate - StartDate) / 86400000) + 1);
+				let MinimumSeconds = 0;
+				let MaximumSeconds = 0;
+				ExerciseRecords.filter(Record => GetDateObject(Record.Date) <= EndDate).forEach(Record => {
+					const Time = GetExerciseSeconds(Record.ExerciseTime);
+					MinimumSeconds += Time.Minimum;
+					MaximumSeconds += Time.Maximum;
+				});
+				const MinimumAverage = Math.floor(MinimumSeconds / TotalDays);
+				const MaximumAverage = Math.floor(MaximumSeconds / TotalDays);
+				let AverageTime = FormatTime(MinimumAverage);
+				if (MinimumAverage !== MaximumAverage) {
+					AverageTime += " to " + FormatTime(MaximumAverage);
+				}
+				document.getElementById("ExerciseTimePerDay").textContent = AverageTime;
+			}
+			function GetDateObject(DateValue) {
+				const Parts = DateValue.split("-");
+				const Months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+				return new Date(Number(Parts[2]), Months.indexOf(Parts[1]), Number(Parts[0]));
+			}
+			function GetMonthValue(DateValue) {
+				const DateObject = GetDateObject(DateValue);
+				return DateObject.getFullYear() + "-" + String(DateObject.getMonth() + 1).padStart(2, "0");
+			}
+			function GetLastDateOfMonth(MonthValue) {
+				const Parts = MonthValue.split("-");
+				const DateValue = new Date(Number(Parts[0]), Number(Parts[1]), 0);
+				const Day = String(DateValue.getDate()).padStart(2, "0");
+				const Months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+				return Day + "-" + Months[DateValue.getMonth()] + "-" + DateValue.getFullYear();
+			}
+			function GetMonthName(MonthValue) {
+				const DateValue = new Date(MonthValue + "-01T00:00:00");
+				return DateValue.toLocaleDateString("en-GB", {
+					month: "short",
+					year: "numeric"
+				}).replace(" ", "-");
+			}
+			function FormatDate(DateValue) {
+				const DateObject = GetDateObject(DateValue);
+				const DayName = DateObject.toLocaleDateString("en-GB", {
+					weekday: "short"
+				});
+				return DayName + " " + DateValue;
+			}
+			function ConvertToSeconds(TimeValue) {
+				const Parts = TimeValue.split(":");
+				return (Number(Parts[0]) * 3600) +
+					(Number(Parts[1]) * 60) +
+					Number(Parts[2]);
+			}
+			function GetExerciseSeconds(ExerciseTime) {
+				const TimeParts = ExerciseTime.split(" to ");
+				return {
+					Minimum: ConvertToSeconds(TimeParts[0]),
+					Maximum: ConvertToSeconds(TimeParts[TimeParts.length - 1])
+				};
+			}
+			function FormatTime(TotalSeconds) {
+				const Hours = Math.floor(TotalSeconds / 3600);
+				const Minutes = Math.floor((TotalSeconds % 3600) / 60);
+				const Seconds = TotalSeconds % 60;
+				return String(Hours).padStart(2, "0") + ":" +
+					String(Minutes).padStart(2, "0") + ":" +
+					String(Seconds).padStart(2, "0");
+			}
+			function LoadMonths() {
+				const MonthSelection = document.getElementById("MonthSelection");
+				const Months = [...new Set(
+					ExerciseRecords.map(Record => GetMonthValue(Record.Date))
+				)].sort().reverse();
+				MonthSelection.innerHTML = "";
+				Months.forEach(MonthValue => {
+					const Option = document.createElement("OPTION");
+					Option.value = MonthValue;
+					Option.textContent = GetMonthName(MonthValue);
+					MonthSelection.appendChild(Option);
+				});
+				const CurrentDate = new Date();
+				const CurrentMonth = CurrentDate.getFullYear() + "-" +
+					String(CurrentDate.getMonth() + 1).padStart(2, "0");
+				if (Months.includes(CurrentMonth)) {
+					MonthSelection.value = CurrentMonth;
+				} else if (Months.length > 0) {
+					MonthSelection.value = Months[0];
+				}
+			}
+			function DisplayData() {
+				const SelectedMonth = document.getElementById("MonthSelection").value;
+				const TableBody = document.getElementById("ExerciseData");
+				const MonthlyRecords = ExerciseRecords
+					.filter(Record => GetMonthValue(Record.Date) === SelectedMonth)
+					.sort((A, B) => GetDateObject(B.Date) - GetDateObject(A.Date));
+				const CumulativeRecords = ExerciseRecords
+					.filter(Record => Record.Date <= GetLastDateOfMonth(SelectedMonth));
+				TableBody.innerHTML = "";
+				let MinimumSeconds = 0;
+				let MaximumSeconds = 0;
+				CumulativeRecords.forEach(Record => {
+					const Time = GetExerciseSeconds(Record.ExerciseTime);
+					MinimumSeconds += Time.Minimum;
+					MaximumSeconds += Time.Maximum;
+				});
+				MonthlyRecords.forEach(Record => {
+					const Row = document.createElement("TR");
+					const Values = [
+						FormatDate(Record.Date),
+						Record.WalkingAM,
+						Record.WalkingPM,
+						Record.WashingCloth,
+						Record.ExerciseTime,
+						Record.Weight,
+						Record.Comments
+					];
+					Values.forEach((Value, Index) => {
+						const Cell = document.createElement("TD");
+						Cell.valign = "top";
+						Cell.align = "right";
+						if (Index === 4) {
+							Cell.style.backgroundColor = "#00ff00";
+						}
+						if ((Index === 5 || Index === 6) && Record.Weight !== "") {
+							Cell.className = "Weight";
+						}
+						if (Index === 6) {
+							Cell.innerHTML = Value.replace(/\n/g, "<BR>");
+						} else {
+							Cell.textContent = Value;
+						}
+						Row.appendChild(Cell);
+					});
+					TableBody.appendChild(Row);
+				});
+				let TotalTime = FormatTime(MinimumSeconds);
+				if (MinimumSeconds !== MaximumSeconds) {
+					TotalTime = FormatTime(MaximumSeconds);
+				}
+				document.getElementById("TotalExerciseTime").textContent = TotalTime;
+				CalculateExerciseTimePerDay();
+				if (MonthlyRecords.length === 0) {
+					const Row = document.createElement("TR");
+					const Cell = document.createElement("TD");
+					Cell.colSpan = 7;
+					Cell.align = "center";
+					Cell.textContent = "No records available for this month";
+					Row.appendChild(Cell);
+					TableBody.appendChild(Row);
+				}
+			}
+			LoadMonths();
+			DisplayData();
+		</SCRIPT>
 	</BODY>
 </HTML>
