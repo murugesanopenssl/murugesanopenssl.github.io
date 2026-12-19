@@ -53,7 +53,7 @@
 					Month:
 					<SELECT id="MonthSelection" class="MonthSelection" onchange="DisplayData();"></SELECT>
 					<BR>
-					Total Exercise Time:
+					Total Exercise Time2:
 					<BR>
 					<SPAN id="TotalExerciseTime" class="TotalTime">00:00:00</SPAN>
 					<BR>
@@ -78,15 +78,26 @@
 			<TBODY id="ExerciseData"></TBODY>
 		</TABLE>
 		<SCRIPT type='text/javascript'>
+			(function () {
 			const ExerciseRecords = [
 				{
-					Date: "18-Dec-2026",
-					WalkingAM: "00:00 minutes AM",
-					WalkingPM: "00:00 minutes PM",
-					WashingCloth: "00:00 minutes AM",
-					ExerciseTime: "00:00:00",
+					Date: "19-Dec-2026",
+					WalkingAM: "03:00 minutes AM",
+					WalkingPM: "43:24 minutes PM",
+					WashingCloth: "34:00 minutes AM",
+					ExerciseTime: "01:20:14",
 					Weight: "",
 					Comments: ""
+				},
+				{
+					Date: "18-Dec-2026",
+					WalkingAM: "00:05 minutes AM",
+					WalkingPM: "00:27 minutes PM",
+					WashingCloth: "00:42 minutes AM",
+					ExerciseTime: "01:14:29",
+					Weight: "95.99",
+					Comments: "View weight<BR>Before tea and breakfast<BR>\
+Tea using Sugar Free Sweetener Tablets"
 				},
 				{
 					Date: "17-Dec-2026",
@@ -104,7 +115,7 @@
 					WashingCloth: "39:00 minutes AM",
 					ExerciseTime: "01:17:58",
 					Weight: "96.20",
-					Comments: "Before tea and breakfast\nTea using Sugar Free Sweetener Tablets"
+					Comments: "View weight<BR>Before tea and before breakfast\nTea using Sugar Free Sweetener Tablets"
 				},
 				{
 					Date: "15-Dec-2026",
@@ -297,6 +308,7 @@
 			}
 			LoadMonths();
 			DisplayData();
+			})();
 		</SCRIPT>
 	</BODY>
 </HTML>

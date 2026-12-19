@@ -978,6 +978,7 @@ function MainPageHomeLoadContent( event, htmlFileName )
 									{
 										newScript.type = script.type;
 									}
+									newScript.setAttribute("data-loaded-page", "true");
 									document.body.appendChild(newScript);
 								}
 							);
@@ -1974,8 +1975,15 @@ function MainPageHomeLoadContent( event, htmlFileName )
 		<SPAN class="nav-arrow">&gt;</SPAN>
 	</A>
 	<UL class="submenu">
-		<LI>
-			<A href="#" onclick="javascript:loadHomeContent( event, 'Travel_Checklist.html' );" class="nav-link">Travel check list</A>
+		<LI class="nav-item">
+			<A href="#" onclick="javascript:loadHomeContent( event, 'Travel_Checklist.html' );" class="nav-link">Travel check list</A><SPAN class="nav-arrow">&gt;</SPAN>
+			<UL class="submenu">
+				<LI>
+					<A href="#" onclick="loadHomeContent(event, 'my-exercise.html');" class="nav-link">
+						My exercise
+					</A>
+				</LI>
+			</UL>
 		</LI>
 		<!-- Location -->
 		<LI class="nav-item">
@@ -2312,9 +2320,11 @@ function MainPageHomeLoadContent( event, htmlFileName )
 									My urination and Water
 								</A>
 							</LI>
+							<!--
 							<LI>
-								<A href="#" onclick="javascript:loadHomeContent( event, 'my-exercise.html' );" class="nav-link">My exercise</A>
+								<A href="#" onclick="javascript:loadHomeContent( event, 'my-exercise.html' );" class="nav-link">My old exercise</A>
 							</LI>
+							-->
 							<LI>
 								<A href="#" onclick="loadHomeContent(event, '../my_finance_dashboard.html');" class="nav-link">
 									My finance dash board
