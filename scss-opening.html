@@ -1,163 +1,237 @@
-
 <!DOCTYPE html>
 <HTML lang="en">
-<HEAD>
-    <META charset="UTF-8">
-    <META name="viewport" content="width=device-width, initial-scale=1.0">
-    <TITLE>SCSS Maximum Interest Optimization Report</TITLE>
-</HEAD>
-
-<BODY TOPMARGIN="0" LEFTMARGIN="0" MARGINHEIGHT="0" MARGINWIDTH="0">
-
-<DIV class="container">
-
-    <H1>SCSS Maximum Interest Optimization Report</H1>
-
-    <P class="subtitle">
-        Valid Date Mapping for Financial Year
-        <SPAN id="fyRange"></SPAN>
-    </P>
-
-    <FONT color="red">
-        <B><U>Always open SCSS on the following dates:</U></B>
-    </FONT>
-
-    <DIV class="note-box">
-
-        <STRONG>Rule Compliance Note:</STRONG>
-
-        To receive the maximum first-quarter interest,
-        open SCSS on the first day of the respective
-        quarterly interest period.
-
-        <BR><BR>
-
-        <FONT color="red">
-            <B><U>Recommended opening dates: 1st January,
-            1st April, 1st July and 1st October.</U></B>
-        </FONT>
-
-        <TABLE border="1"
-               style="width:100%; border-collapse:collapse; margin-top:10px;">
-
-            <THEAD>
-                <TR>
-                    <TH>SCSS Opening Date</TH>
-                    <TH>Open From</TH>
-                    <TH>Open Till</TH>
-                    <TH>First Interest Credit</TH>
-                </TR>
-            </THEAD>
-
-            <TBODY id="scssRuleDates"></TBODY>
-
-        </TABLE>
-
-    </DIV>
-
-</DIV>
-
-<SCRIPT type="text/javascript">
-
-(function () {
-
-    // Format date
-    function formatDate(date) {
-
-        const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-
-        const months = [
-            "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-            "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
-        ];
-
-        return `${days[date.getDay()]} ${String(date.getDate()).padStart(2, "0")}-${months[date.getMonth()]}-${date.getFullYear()}`;
-    }
-
-    // Determine current financial year
-    const today = new Date();
-
-    today.setHours(0, 0, 0, 0);
-
-    const currentYear = today.getFullYear();
-    const currentMonth = today.getMonth();
-
-    let startYear, endYear;
-
-    if (currentMonth >= 3) {
-
-        startYear = currentYear;
-        endYear = currentYear + 1;
-
-    } else {
-
-        startYear = currentYear - 1;
-        endYear = currentYear;
-
-    }
-
-    // Display financial year
-    document.getElementById("fyRange").innerHTML =
-        `<strong>01-Apr-${startYear} to 31-Mar-${endYear}</strong>`;
-
-    // Get next four SCSS quarterly opening dates
-    const quarterlyDates = [
-        new Date(endYear, 0, 1),       // January
-        new Date(startYear, 3, 1),    // April
-        new Date(startYear, 6, 1),    // July
-        new Date(startYear, 9, 1)     // October
-    ];
-
-    // Generate SCSS opening dates
-    const ruleTableBody = document.getElementById("scssRuleDates");
-
-    ruleTableBody.innerHTML = "";
-
-    quarterlyDates.forEach(quarterDate => {
-
-        let openDate = new Date(quarterDate);
-
-        // If opening date has already passed,
-        // move to the next year's corresponding date.
-        if (openDate < today) {
-
-            openDate.setFullYear(openDate.getFullYear() + 1);
-
-        }
-
-        // First day of quarterly period
-        openDate.setDate(1);
-
-        // First interest credit date
-        const interestDate = new Date(openDate);
-
-        interestDate.setMonth(interestDate.getMonth() + 3);
-        interestDate.setDate(1);
-
-        const row = document.createElement("tr");
-
-        [
-            formatDate(openDate),
-            formatDate(openDate),
-            formatDate(openDate),
-            formatDate(interestDate)
-        ].forEach(value => {
-
-            const cell = document.createElement("td");
-
-            cell.textContent = value;
-
-            row.appendChild(cell);
-
-        });
-
-        ruleTableBody.appendChild(row);
-
-    });
-
-})();
-
-</SCRIPT>
-
-</BODY>
+	<HEAD>
+		<META charset="UTF-8">
+		<META name="viewport" content="width=device-width, initial-scale=1.0">
+		<TITLE>SCSS Maximum Interest Optimization Report</TITLE>
+	</HEAD>
+	<BODY TOPMARGIN="0" LEFTMARGIN="0" MARGINHEIGHT="0" MARGINWIDTH="0">
+		<DIV class="container">
+			<H1>SCSS Maximum Interest Optimization Report</H1>
+			<P class="subtitle">
+				Valid Date Mapping for Financial Year
+				<SPAN id="fyRange"></SPAN>
+			</P>
+			<FONT color="red">
+				<B><U>Always open SCSS on the following dates:</U></B>
+			</FONT>
+			<DIV class="note-box">
+				<STRONG>Rule Compliance Note:</STRONG>
+				To receive the maximum first-quarter interest,
+				open SCSS on the first day of the respective
+				quarterly interest period.
+				<BR><BR>
+				<FONT color="red">
+					<B><U>Recommended opening dates: 1st January,
+					1st April, 1st July and 1st October.</U></B>
+				</FONT>
+				<TABLE border="1"
+					   style="width:100%; border-collapse:collapse; margin-top:10px;">
+					<THEAD>
+						<TR>
+							<TH>SCSS Opening Date</TH>
+							<TH>Open From</TH>
+							<TH>Open Till</TH>
+							<TH>First Interest Credit on:</TH>
+						</TR>
+					</THEAD>
+					<TBODY id="scssRuleDates"></TBODY>
+				</TABLE>
+			</DIV>
+		</DIV>
+		<SCRIPT type="text/javascript">
+		(function ()
+		{
+			function formatDate(date)
+			{
+				const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+				const months = [
+					"Jan", "Feb", "Mar", "Apr", "May", "Jun",
+					"Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+				];
+				return `${days[date.getDay()]} ${String(date.getDate()).padStart(2, "0")}-${months[date.getMonth()]}-${date.getFullYear()}`;
+			}
+			const today = new Date();
+			today.setHours(0, 0, 0, 0);
+			const currentYear = today.getFullYear();
+			const currentMonth = today.getMonth();
+			let startYear, endYear;
+			if( 3 <= currentMonth )
+			{
+				startYear = currentYear;
+				endYear = currentYear + 1;
+			}
+			else
+			{
+				startYear = currentYear - 1;
+				endYear = currentYear;
+			}
+			document.getElementById("fyRange").innerHTML =
+				`<strong>01-Apr-${startYear} to 31-Mar-${endYear}</strong>`;
+			const quarterlyDates = [
+				new Date(endYear, 0, 1),	// January
+				new Date(startYear, 3, 1),	// April
+				new Date(startYear, 6, 1),	// July
+				new Date(startYear, 9, 1)	// October
+			];
+			const ruleTableBody = document.getElementById("scssRuleDates");
+			ruleTableBody.innerHTML = "";
+			quarterlyDates.forEach( quarterDate => {
+				let openDate = new Date(quarterDate);
+				if( today > openDate )
+				{
+					openDate.setFullYear(openDate.getFullYear() + 1);
+				}
+				openDate.setDate(1);
+				const interestDate = new Date(openDate);
+				interestDate.setMonth(interestDate.getMonth() + 3);
+				interestDate.setDate(1);
+				const row = document.createElement("tr");
+				[
+					formatDate(openDate),
+					formatDate(openDate),
+					formatDate(openDate),
+					formatDate(interestDate)
+				].forEach(value => {
+					const cell = document.createElement("td");
+					cell.textContent = value;
+					row.appendChild(cell);
+				});
+				ruleTableBody.appendChild(row);
+			});
+		})();
+		</SCRIPT>
+		<TABLE border='1' style='width:100%;'>
+			<TR>
+				<TD valign='top' align='left' colspan='4'>
+				First quarterly interest comparison<BR>
+				Assume that you are having 7000.00 ರೂ/ரூ/₹ INR<BR>
+				Do not open only one SCSS using that 7000.00 ರೂ/ரூ/₹ INR amount.<BR>
+				Instead open 7 times of SCSS each principal having 1000.00 ರೂ/ரூ/₹ INR amount
+		</TD>
+		</TR>
+		<TR>
+		<TD valign='top' align='left'>
+		No.
+		</TD>
+		<TD valign='top' align='left'>
+		Account split
+		</TD><TD valign='top' align='left'>Total deposit
+		</TD><TD valign='top' align='left'>First interest
+		</TD>
+		</TR>
+		<TR style='background-color:#00ff00;'>
+		<TD valign='top' align='left'>
+		1
+		</TD>
+		<TD valign='top' align='left'>
+		7 × 1000.00 ರೂ/ரூ/₹ INR
+		</TD>
+		<TD valign='top' align='left'>
+		7000.00 ರೂ/ரூ/₹ INR
+		</TD>
+		<TD valign='top' align='left'>
+		147.00 ರೂ/ரூ/₹ INR
+		</TD>
+		</TR>
+		<TR>
+		<TD valign='top' align='left'>
+		2
+		</TD>
+		<TD valign='top' align='left'>
+		1 × 7000.00 ರೂ/ரூ/₹ INR
+		</TD>
+		<TD valign='top' align='left'>
+		7000.00 ರೂ/ரூ/₹ INR
+		</TD>
+		<TD valign='top' align='left'>
+		144.00 ರೂ/ரூ/₹ INR
+		</TD>
+		</TR>
+		<TR>
+		<TD valign='top' align='left'>
+		3
+		</TD>
+		<TD valign='top' align='left'>
+		3 × 2000.00 + 1 × 1000.00 ರೂ/ரூ/₹ INR
+		</TD>
+		<TD valign='top' align='left'>
+		7000.00 ರೂ/ரூ/₹ INR
+		</TD>
+		<TD valign='top' align='left'>
+		144.00 ರೂ/ரூ/₹ INR
+		</TD>
+		</TR>
+		<TR>
+		<TD valign='top' align='left'>
+		4
+		</TD>
+		<TD valign='top' align='left'>
+		2 × 3000.00 + 1 × 1000.00 ರೂ/ரூ/₹ INR
+		</TD>
+		<TD valign='top' align='left'>
+		7000.00 ರೂ/ரூ/₹ INR
+		</TD>
+		<TD valign='top' align='left'>
+		145.00 ರೂ/ரூ/₹ INR
+		</TD>
+		</TR>
+		<TR>
+		<TD valign='top' align='left'>
+		5
+		</TD>
+		<TD valign='top' align='left'>
+		1 × 4000.00 + 1 × 2000.00 ರೂ/ரூ/₹ INR
+		</TD>
+		<TD valign='top' align='left'>
+		6000.00 ರೂ/ரூ/₹ INR
+		</TD>
+		<TD valign='top' align='left'>
+		123.00 ರೂ/ரூ/₹ INR
+		</TD>
+		</TR>
+		<TR>
+		<TD valign='top' align='left'>
+		6
+		</TD>
+		<TD valign='top' align='left'>
+		1 × 5000.00 + 1 × 1000.00 ರೂ/ரூ/₹ INR
+				</TD>
+				<TD valign='top' align='left'>
+					6000.00 ರೂ/ரூ/₹ INR
+				</TD>
+				<TD valign='top' align='left'>
+					124.00 ರೂ/ரூ/₹ INR
+				</TD>
+			</TR>
+			<TR>
+				<TD valign='top' align='left'>
+					7
+				</TD>
+				<TD valign='top' align='left'>
+					1 × 4000.00 + 2 × 1000.00 ರೂ/ரூ/₹ INR
+				</TD>
+				<TD valign='top' align='left'>
+					6000.00 ರೂ/ரூ/₹ INR
+				</TD>
+				<TD valign='top' align='left'>
+					124.00 ರೂ/ரூ/₹ INR
+				</TD>
+			</TR>
+			<TR>
+				<TD valign='top' align='left'>
+					8
+				</TD>
+				<TD valign='top' align='left'>
+					1 × 6000.00 + 1 × 1000.00 ರೂ/ரூ/₹ INR
+				</TD>
+				<TD valign='top' align='left'>
+					7000.00 ರೂ/ரூ/₹ INR
+				</TD>
+				<TD valign='top' align='left'>
+					144.00 ರೂ/ரூ/₹ INR
+				</TD>
+			</TR>
+		</TABLE>
+	</BODY>
 </HTML>

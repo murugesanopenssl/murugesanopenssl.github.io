@@ -32,18 +32,44 @@
 	else{sortKey=key;sortDir="asc"}
 	render();
 	};
-	async function storeVisit(){
-	try{
-	statusDiv.innerText="Detecting location via IP...";
-	const r=await fetch("https://ipapi.co/json/");
-	const d=await r.json();
-	if(d.error)throw new Error();
-	await push(ref(db,"userAccess"),{country:d.country_name||"Unknown",region:d.region||"Unknown",city:d.city||"Unknown",continent:d.continent_code||"??",ip:d.ip||"Hidden",userAgent:navigator.userAgent,timestamp:Date.now()});
-	statusDiv.innerText=`Location verified:${d.city},${d.country_name}`;
-	}catch(e){
-	statusDiv.innerText="Location failed. Anonymous visit recorded.";
-	await push(ref(db,"userAccess"),{country:"Unknown",timestamp:Date.now()});
-	}}
+	async function storeVisit()
+	{
+		try {
+			statusDiv.innerText="Detecting location via IP...";
+
+			const r=await fetch("https://ipapi.co/json/");
+
+			if(!r.ok) {
+				throw new Error("IP API HTTP error: "+r.status);
+			}
+
+			const d=await r.json();
+
+			if(d.error) {
+				throw new Error("IP location lookup failed");
+			}
+
+			await push(ref(db,"userAccess"),{
+				country:d.country_name||"Unknown",
+				region:d.region||"Unknown",
+				city:d.city||"Unknown",
+				continent:d.continent_code||"??",
+				ip:d.ip||"Hidden",
+				userAgent:navigator.userAgent,
+				timestamp:Date.now()
+			});
+
+			statusDiv.innerText=
+				`Location verified: ${d.city}, ${d.country_name}`;
+
+		} catch(e) {
+
+			console.error("VISIT RECORDING ERROR:",e);
+
+			statusDiv.innerText=
+				"Visit recording failed: "+e.message;
+		}
+	}
 	function formatDate(ts){
 	if(!ts)return"N/A";
 	const d=new Date(ts);
@@ -143,8 +169,13 @@
 	});
 	}
 	onValue(ref(db,"userAccess"),snap=>{
-	if(!snap.exists())return;
 	const groups={};
+	if(!snap.exists()) {
+		rows=[];
+		render();
+		statusDiv.innerText="No visitor records found.";
+		return;
+	}
 	snap.forEach(c=>{
 	const v=c.val();
 	const ts=Number(v.timestamp)||0;
@@ -225,7 +256,7 @@
 			}
 			else if( 'undefined' !== typeof v.continent )
 			{
-				alert(v.continent);
+				continent = v.continent || "Unknown";
 			}
 			else if( "Location: UNKNOWN – location for these users is not available due to VPN, proxy, or privacy settings on their device." == v.country)
 			{
