@@ -42,14 +42,14 @@
 	<BODY>
 		<TABLE>
 			<TR>
-				<TH colspan="7" align="center">
+				<TH valign='top' colspan="7" align="center">
 					<A href='index.html'>Home page</A> =&gt; Utility =&gt; Exercise
 				</TH>
 			</TR>
 		</TABLE>
 		<TABLE>
 			<TR>
-				<TD colspan="7">
+				<TD valign='top' align='right' colspan="7">
 					Month:
 					<SELECT id="MonthSelection" class="MonthSelection" onchange="DisplayData();"></SELECT>
 					<BR>
@@ -81,11 +81,20 @@
 			(function () {
 			const ExerciseRecords = [
 				{
+					Date: "21-Dec-2026",
+					WalkingAM: "03:50 minutes AM",
+					WalkingPM: "00:00 minutes PM",
+					WashingCloth: "00:00 minutes AM",
+					ExerciseTime: "00:00:00",
+					Weight: "",
+					Comments: ""
+				},
+				{
 					Date: "20-Dec-2026",
 					WalkingAM: "08:00 minutes AM",
-					WalkingPM: "54:12 minutes PM",
+					WalkingPM: "53:01 minutes PM",
 					WashingCloth: "36:00 minutes AM",
-					ExerciseTime: "01:38:12",
+					ExerciseTime: "01:37:08",
 					Weight: "",
 					Comments: ""
 				},
@@ -104,7 +113,7 @@
 					WalkingPM: "00:27 minutes PM",
 					WashingCloth: "00:42 minutes AM",
 					ExerciseTime: "01:14:27",
-					Weight: "95.99",
+					Weight: "96.50",
 					Comments: "View weight<BR>Before tea and breakfast<BR>\
 Tea using Sugar Free Sweetener Tablets"
 				},
@@ -123,7 +132,7 @@ Tea using Sugar Free Sweetener Tablets"
 					WalkingPM: "13:50 minutes PM",
 					WashingCloth: "39:00 minutes AM",
 					ExerciseTime: "01:17:50",
-					Weight: "96.20",
+					Weight: "96.50",
 					Comments: "View weight<BR>Before tea and before breakfast\nTea using Sugar Free Sweetener Tablets"
 				},
 				{
