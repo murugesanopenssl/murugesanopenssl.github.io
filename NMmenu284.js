@@ -1130,6 +1130,7 @@ function MainPageHomeLoadContent( event, htmlFileName )
 								"bsnl-net-speed-no-parking-tamil.html": ["BSNL Fibernet,Mobile Tamil"],
 								"BSNL-DATA1515-INVALID-SMS.html": ["BSNL DATA1515 Invalid SMS"],
 								"how-to-use-mobile-home-fibnernet-bsnl.html": ["BSNL Mobile & Fibernet"],
+								"duplicate-passbook-steps.html": ["Steps to Get a Duplicate Passbook"],
 								"Steps-to-save-money-from-mis.html": ["Post Office Savings Guide"],
 								"ppf-info.html": ["Steps to save at PPF?"],
 								"ppf-scss-comparison.html": ["SCSS BETTER THAN PPF"],
@@ -1759,6 +1760,9 @@ function MainPageHomeLoadContent( event, htmlFileName )
 							</A>
 
 								<UL class="submenu">
+									<LI>
+										<A href="#" onclick="javascript:loadHomeContent( event, 'duplicate-passbook-steps.html' );" class="nav-link">Steps to Get a Duplicate Passbook</A>
+									</LI>
 									<LI>
 										<A href="#" onclick="javascript:loadHomeContent( event, 'Steps-to-save-money-from-mis.html' );" class="nav-link">Post Office Savings Guide</A>
 									</LI>
