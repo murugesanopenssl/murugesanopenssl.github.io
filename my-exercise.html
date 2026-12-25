@@ -54,9 +54,10 @@
 		</TABLE>
 		<TABLE border='1' style='width:100%;'>
 			<TR>
-				<TH valign='top' align='right'>Date</TH>
-				<TH valign='top' align='right' style='width:145px;'>Walking AM (HH:MM:SS)</TH>
-				<TH valign='top' align='right' style='width:145px;'>Walking PM (HH:MM:SS)</TH>
+				<TH valign='top' align='right' style='width:119px;'>Date</TH>
+				<TH valign='top' align='right' style='width:75px;'>Walking AM (HH:MM:SS)</TH>
+				<TH valign='top' align='right' style='width:75px;'>Walking PM (HH:MM:SS)</TH>
+				<TH valign='top' align='right' style='width:126px;'>Alternate leg raise<BR>count</TH>
 				<TH valign='top' align='right'>Washing cloth</TH>
 				<TH valign='top' align='right'>Exercise time (HH:MM:SS)</TH>
 				<TH valign='top' align='right'>Approx weight (KG)</TH>
@@ -69,9 +70,20 @@
 			{
 			const ExerciseRecords = [
 				{
+					Date: "25-Dec-2026",
+					WalkingAM: "00:35:31",
+					WalkingPM: "00:00:00",
+					AlternateLegRaises: "00:30:00",
+					WashingCloth: "00:20:16",
+					ExerciseTime: "00:55:47",
+					Weight: "",
+					Comments: ""
+				},
+				{
 					Date: "24-Dec-2026",
 					WalkingAM: "00:00:00",
 					WalkingPM: "00:20:45",
+					AlternateLegRaises: "00:20:00",
 					WashingCloth: "00:30:00",
 					ExerciseTime: "00:50:45",
 					Weight: "",
@@ -81,6 +93,7 @@
 					Date: "23-Dec-2026",
 					WalkingAM: "00:04:00",
 					WalkingPM: "00:25:00",
+					AlternateLegRaises: "",
 					WashingCloth: "00:00:00",
 					ExerciseTime: "00:29:00",
 					Weight: "",
@@ -90,6 +103,7 @@
 					Date: "22-Dec-2026",
 					WalkingAM: "00:06:50",
 					WalkingPM: "01:19:02",
+					AlternateLegRaises: "",
 					WashingCloth: "00:25:00",
 					ExerciseTime: "01:50:52",
 					Weight: "",
@@ -99,6 +113,7 @@
 					Date: "21-Dec-2026",
 					WalkingAM: "00:03:50",
 					WalkingPM: "01:23:17",
+					AlternateLegRaises: "",
 					WashingCloth: "00:34:00",
 					ExerciseTime: "02:01:07",
 					Weight: "95.00",
@@ -108,6 +123,7 @@
 					Date: "20-Dec-2026",
 					WalkingAM: "00:08:00",
 					WalkingPM: "00:53:01",
+					AlternateLegRaises: "",
 					WashingCloth: "00:36:00",
 					ExerciseTime: "01:37:01",
 					Weight: "",
@@ -117,6 +133,7 @@
 					Date: "19-Dec-2026",
 					WalkingAM: "00:03:00",
 					WalkingPM: "00:43:24",
+					AlternateLegRaises: "",
 					WashingCloth: "00:34:00",
 					ExerciseTime: "01:20:24",
 					Weight: "",
@@ -126,16 +143,18 @@
 					Date: "18-Dec-2026",
 					WalkingAM: "00:00:05",
 					WalkingPM: "00:00:27",
+					AlternateLegRaises: "",
 					WashingCloth: "00:00:42",
 					ExerciseTime: "01:14:00",
 					Weight: "95.99",
-					Comments: "View weight<BR>Before tea and breakfast<BR>\
+					Comments: "View weight\nBefore tea and breakfast\n\
 Tea using Sugar Free Sweetener Tablets"
 				},
 				{
 					Date: "17-Dec-2026",
 					WalkingAM: "00:31:35",
 					WalkingPM: "00:00:00",
+					AlternateLegRaises: "",
 					WashingCloth: "00:40:00",
 					ExerciseTime: "01:11:35",
 					Weight: "",
@@ -145,15 +164,17 @@ Tea using Sugar Free Sweetener Tablets"
 					Date: "16-Dec-2026",
 					WalkingAM: "00:25:08",
 					WalkingPM: "00:13:50",
+					AlternateLegRaises: "",
 					WashingCloth: "00:39:00",
 					ExerciseTime: "01:17:58",
 					Weight: "96.50",
-					Comments: "View weight<BR>Before tea and before breakfast\nTea using Sugar Free Sweetener Tablets"
+					Comments: "View weight\nBefore tea and before breakfast\nTea using Sugar Free Sweetener Tablets"
 				},
 				{
 					Date: "15-Dec-2026",
 					WalkingAM: "00:27:39",
 					WalkingPM: "",
+					AlternateLegRaises: "",
 					WashingCloth: "00:20:00",
 					ExerciseTime: "00:47:39",
 					Weight: "",
@@ -163,6 +184,7 @@ Tea using Sugar Free Sweetener Tablets"
 					Date: "14-Dec-2026",
 					WalkingAM: "00:46:00",
 					WalkingPM: "00:14:00",
+					AlternateLegRaises: "",
 					WashingCloth: "00:10:00",
 					ExerciseTime: "01:10:00",
 					Weight: "",
@@ -172,6 +194,7 @@ Tea using Sugar Free Sweetener Tablets"
 					Date: "13-Dec-2026",
 					WalkingAM: "00:46:00",
 					WalkingPM: "",
+					AlternateLegRaises: "",
 					WashingCloth: "",
 					ExerciseTime: "00:46:00",
 					Weight: "",
@@ -320,6 +343,7 @@ Tea using Sugar Free Sweetener Tablets"
 						FormatDate(Record.Date),
 						Record.WalkingAM,
 						Record.WalkingPM,
+						Record.AlternateLegRaises,
 						Record.WashingCloth,
 						Record.ExerciseTime,
 						Record.Weight,
