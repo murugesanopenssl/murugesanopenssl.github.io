@@ -38,7 +38,7 @@
 			<TR>
 				<TD valign='top' align='right' colspan="7">
 					Month:
-					<SELECT id="MonthSelection" class="MonthSelection" onchange="DisplayData();"></SELECT>
+					<SELECT id="MonthSelection" class="MonthSelection"></SELECT>
 					<BR>
 					Total Exercise Time:
 					<BR>
@@ -53,163 +53,250 @@
 			</TR>
 		</TABLE>
 		<TABLE border='1' style='width:100%;'>
-			<TR>
-				<TH valign='top' align='right' style='width:119px;'>Date</TH>
-				<TH valign='top' align='right' style='width:75px;'>Walking AM (HH:MM:SS)</TH>
-				<TH valign='top' align='right' style='width:75px;'>Walking PM (HH:MM:SS)</TH>
-				<TH valign='top' align='right' style='width:126px;'>Alternate leg raise<BR>count</TH>
-				<TH valign='top' align='right'>Washing cloth</TH>
-				<TH valign='top' align='right'>Exercise time (HH:MM:SS)</TH>
-				<TH valign='top' align='right'>Approx weight (KG)</TH>
-				<TH valign='top' align='right'>Comments Before Weighing</TH>
-			</TR>
+			<THEAD>
+				<TR>
+					<TH valign='top' align='right' style='width:131px;'>Date</TH>
+					<TH valign='top' align='right' style='width:75px;'>Walking AM (HH:MM:SS)</TH>
+					<TH valign='top' align='right' style='width:75px;'>Walking PM (HH:MM:SS)</TH>
+					<TH valign='top' align='right' style='width:126px;'>Alternate leg raise<BR>count</TH>
+					<TH valign='top' align='right' style='width:126px;'>Standing Alternating Toe Touch<BR>count</TH>
+					<TH valign='top' align='right'>Washing cloth</TH>
+					<TH valign='top' align='right'>Exercise time (HH:MM:SS)</TH>
+					<TH valign='top' align='right'>Approx weight (KG)</TH>
+					<TH valign='top' align='right'>Comments Before Weighing</TH>
+				</TR>
+			</THEAD>
 			<TBODY id="ExerciseData"></TBODY>
 		</TABLE>
 		<SCRIPT type='text/javascript'>
 			(function ()
 			{
-			const ExerciseRecords = [
-				{
-					Date: "25-Dec-2026",
-					WalkingAM: "00:35:31",
-					WalkingPM: "00:00:00",
-					AlternateLegRaises: "00:30:00",
-					WashingCloth: "00:20:16",
-					ExerciseTime: "00:55:47",
-					Weight: "",
-					Comments: ""
-				},
-				{
-					Date: "24-Dec-2026",
-					WalkingAM: "00:00:00",
-					WalkingPM: "00:20:45",
-					AlternateLegRaises: "00:20:00",
-					WashingCloth: "00:30:00",
-					ExerciseTime: "00:50:45",
-					Weight: "",
-					Comments: ""
-				},
-				{
-					Date: "23-Dec-2026",
-					WalkingAM: "00:04:00",
-					WalkingPM: "00:25:00",
-					AlternateLegRaises: "",
-					WashingCloth: "00:00:00",
-					ExerciseTime: "00:29:00",
-					Weight: "",
-					Comments: ""
-				},
-				{
-					Date: "22-Dec-2026",
-					WalkingAM: "00:06:50",
-					WalkingPM: "01:19:02",
-					AlternateLegRaises: "",
-					WashingCloth: "00:25:00",
-					ExerciseTime: "01:50:52",
-					Weight: "",
-					Comments: ""
-				},
-				{
-					Date: "21-Dec-2026",
-					WalkingAM: "00:03:50",
-					WalkingPM: "01:23:17",
-					AlternateLegRaises: "",
-					WashingCloth: "00:34:00",
-					ExerciseTime: "02:01:07",
-					Weight: "95.00",
-					Comments: "Before lunch\nAfter washing clothes.\nAfter bath.\nAfter exercise."
-				},
-				{
-					Date: "20-Dec-2026",
-					WalkingAM: "00:08:00",
-					WalkingPM: "00:53:01",
-					AlternateLegRaises: "",
-					WashingCloth: "00:36:00",
-					ExerciseTime: "01:37:01",
-					Weight: "",
-					Comments: ""
-				},
-				{
-					Date: "19-Dec-2026",
-					WalkingAM: "00:03:00",
-					WalkingPM: "00:43:24",
-					AlternateLegRaises: "",
-					WashingCloth: "00:34:00",
-					ExerciseTime: "01:20:24",
-					Weight: "",
-					Comments: ""
-				},
-				{
-					Date: "18-Dec-2026",
-					WalkingAM: "00:00:05",
-					WalkingPM: "00:00:27",
-					AlternateLegRaises: "",
-					WashingCloth: "00:00:42",
-					ExerciseTime: "01:14:00",
-					Weight: "95.99",
-					Comments: "View weight\nBefore tea and breakfast\n\
-Tea using Sugar Free Sweetener Tablets"
-				},
-				{
-					Date: "17-Dec-2026",
-					WalkingAM: "00:31:35",
-					WalkingPM: "00:00:00",
-					AlternateLegRaises: "",
-					WashingCloth: "00:40:00",
-					ExerciseTime: "01:11:35",
-					Weight: "",
-					Comments: ""
-				},
-				{
-					Date: "16-Dec-2026",
-					WalkingAM: "00:25:08",
-					WalkingPM: "00:13:50",
-					AlternateLegRaises: "",
-					WashingCloth: "00:39:00",
-					ExerciseTime: "01:17:58",
-					Weight: "96.50",
-					Comments: "View weight\nBefore tea and before breakfast\nTea using Sugar Free Sweetener Tablets"
-				},
-				{
-					Date: "15-Dec-2026",
-					WalkingAM: "00:27:39",
-					WalkingPM: "",
-					AlternateLegRaises: "",
-					WashingCloth: "00:20:00",
-					ExerciseTime: "00:47:39",
-					Weight: "",
-					Comments: ""
-				},
-				{
-					Date: "14-Dec-2026",
-					WalkingAM: "00:46:00",
-					WalkingPM: "00:14:00",
-					AlternateLegRaises: "",
-					WashingCloth: "00:10:00",
-					ExerciseTime: "01:10:00",
-					Weight: "",
-					Comments: ""
-				},
-				{
-					Date: "13-Dec-2026",
-					WalkingAM: "00:46:00",
-					WalkingPM: "",
-					AlternateLegRaises: "",
-					WashingCloth: "",
-					ExerciseTime: "00:46:00",
-					Weight: "",
-					Comments: ""
-				}
+				const ExerciseRecords = [
+					{
+						Date: "01-Jan-2027",
+						WalkingAM: "00:10:00",
+						WalkingPM: "00:00:00",
+						AlternateLegRaises: "00",
+						StandAlternateToeTouch: "00",
+						WashingCloth: "00:00:00",
+						ExerciseTime: "00:10:00",
+						Weight: "",
+						Comments: ""
+					},
+					{
+						Date: "31-Dec-2026",
+						WalkingAM: "00:13:55",
+						WalkingPM: "00:43:12",
+						AlternateLegRaises: "50",
+						StandAlternateToeTouch: "50",
+						WashingCloth: "00:00:00",
+						ExerciseTime: "00:47:07",
+						Weight: "",
+						Comments: ""
+					},
+					{
+						Date: "30-Dec-2026",
+						WalkingAM: "00:24:09",
+						WalkingPM: "00:21:54",
+						AlternateLegRaises: "50",
+						StandAlternateToeTouch: "50",
+						WashingCloth: "00:00:00",
+						ExerciseTime: "00:36:03",
+						Weight: "",
+						Comments: ""
+					},
+					{
+						Date: "29-Dec-2026",
+						WalkingAM: "00:37:17",
+						WalkingPM: "00:12:17",
+						AlternateLegRaises: "00",
+						StandAlternateToeTouch: "00",
+						WashingCloth: "00:00:00",
+						ExerciseTime: "00:49:34",
+						Weight: "",
+						Comments: ""
+					},
+					{
+						Date: "28-Dec-2026",
+						WalkingAM: "00:00:00",
+						WalkingPM: "00:33:37",
+						AlternateLegRaises: "30",
+						StandAlternateToeTouch: "10",
+						WashingCloth: "00:00:00",
+						ExerciseTime: "00:33:37",
+						Weight: "94.7",
+						Comments: ""
+					},
+					{
+						Date: "27-Dec-2026",
+						WalkingAM: "00:00:00",
+						WalkingPM: "00:48:38",
+						AlternateLegRaises: "50",
+						StandAlternateToeTouch: "10",
+						WashingCloth: "00:29:29",
+						ExerciseTime: "01:11:07",
+						Weight: "",
+						Comments: ""
+					},
+					{
+						Date: "26-Dec-2026",
+						WalkingAM: "00:32:00",
+						WalkingPM: "00:21:42",
+						AlternateLegRaises: "50",
+						StandAlternateToeTouch: "",
+						WashingCloth: "00:18:47",
+						ExerciseTime: "01:12:29",
+						Weight: "",
+						Comments: ""
+					},
+					{
+						Date: "25-Dec-2026",
+						WalkingAM: "00:35:31",
+						WalkingPM: "00:00:00",
+						AlternateLegRaises: "30",
+						StandAlternateToeTouch: "",
+						WashingCloth: "00:20:16",
+						ExerciseTime: "00:55:47",
+						Weight: "",
+						Comments: ""
+					},
+					{
+						Date: "24-Dec-2026",
+						WalkingAM: "00:00:00",
+						WalkingPM: "00:20:45",
+						AlternateLegRaises: "20",
+						StandAlternateToeTouch: "",
+						WashingCloth: "00:30:00",
+						ExerciseTime: "00:50:45",
+						Weight: "",
+						Comments: ""
+					},
+					{
+						Date: "23-Dec-2026",
+						WalkingAM: "00:04:00",
+						WalkingPM: "00:25:00",
+						AlternateLegRaises: "",
+						StandAlternateToeTouch: "",
+						WashingCloth: "00:00:00",
+						ExerciseTime: "00:29:00",
+						Weight: "",
+						Comments: ""
+					},
+					{
+						Date: "22-Dec-2026",
+						WalkingAM: "00:06:50",
+						WalkingPM: "01:19:02",
+						AlternateLegRaises: "",
+						StandAlternateToeTouch: "",
+						WashingCloth: "00:25:00",
+						ExerciseTime: "01:50:52",
+						Weight: "",
+						Comments: ""
+					},
+					{
+						Date: "21-Dec-2026",
+						WalkingAM: "00:03:50",
+						WalkingPM: "01:23:17",
+						AlternateLegRaises: "",
+						StandAlternateToeTouch: "",
+						WashingCloth: "00:34:00",
+						ExerciseTime: "02:01:07",
+						Weight: "95.00",
+						Comments: "Before lunch\nAfter washing clothes.\nAfter bath.\nAfter exercise."
+					},
+					{
+						Date: "20-Dec-2026",
+						WalkingAM: "00:08:00",
+						WalkingPM: "00:53:01",
+						AlternateLegRaises: "",
+						StandAlternateToeTouch: "",
+						WashingCloth: "00:36:00",
+						ExerciseTime: "01:37:01",
+						Weight: "",
+						Comments: ""
+					},
+					{
+						Date: "19-Dec-2026",
+						WalkingAM: "00:03:00",
+						WalkingPM: "00:43:24",
+						AlternateLegRaises: "",
+						StandAlternateToeTouch: "",
+						WashingCloth: "00:34:00",
+						ExerciseTime: "01:20:24",
+						Weight: "",
+						Comments: ""
+					},
+					{
+						Date: "18-Dec-2026",
+						WalkingAM: "00:00:05",
+						WalkingPM: "00:00:27",
+						AlternateLegRaises: "",
+						StandAlternateToeTouch: "",
+						WashingCloth: "00:00:42",
+						ExerciseTime: "01:14:00",
+						Weight: "95.99",
+						Comments: "View weight\nBefore tea and breakfast\n\
+	Tea using Sugar Free Sweetener Tablets"
+					},
+					{
+						Date: "17-Dec-2026",
+						WalkingAM: "00:31:35",
+						WalkingPM: "00:00:00",
+						AlternateLegRaises: "",
+						StandAlternateToeTouch: "",
+						WashingCloth: "00:40:00",
+						ExerciseTime: "01:11:35",
+						Weight: "",
+						Comments: ""
+					},
+					{
+						Date: "16-Dec-2026",
+						WalkingAM: "00:25:08",
+						WalkingPM: "00:13:50",
+						AlternateLegRaises: "",
+						StandAlternateToeTouch: "",
+						WashingCloth: "00:39:00",
+						ExerciseTime: "01:17:58",
+						Weight: "96.50",
+						Comments: "View weight\nBefore tea and before breakfast\nTea using Sugar Free Sweetener Tablets"
+					},
+					{
+						Date: "15-Dec-2026",
+						WalkingAM: "00:27:39",
+						WalkingPM: "",
+						AlternateLegRaises: "",
+						StandAlternateToeTouch: "",
+						WashingCloth: "00:20:00",
+						ExerciseTime: "00:47:39",
+						Weight: "",
+						Comments: ""
+					},
+					{
+						Date: "14-Dec-2026",
+						WalkingAM: "00:46:00",
+						WalkingPM: "00:14:00",
+						AlternateLegRaises: "",
+						StandAlternateToeTouch: "",
+						WashingCloth: "00:10:00",
+						ExerciseTime: "01:10:00",
+						Weight: "",
+						Comments: ""
+					},
+					{
+						Date: "13-Dec-2026",
+						WalkingAM: "00:46:00",
+						WalkingPM: "",
+						AlternateLegRaises: "",
+						StandAlternateToeTouch: "",
+						WashingCloth: "",
+						ExerciseTime: "00:46:00",
+						Weight: "",
+						Comments: ""
+					}
 			];
 			function CalculateExerciseTimePerDay()
 			{
-				const SelectedMonth = document.getElementById("MonthSelection").value;
-				const Today = new Date();
-				Today.setHours(0, 0, 0, 0);
-				const MonthlyRecords = ExerciseRecords.filter(Record =>
-					GetMonthValue(Record.Date) === SelectedMonth &&
-					GetDateObject(Record.Date) <= Today
-				);
+				const MonthlyRecords = [...ExerciseRecords];
 				if( 0 === MonthlyRecords.length )
 				{
 					document.getElementById("ExerciseTimePerDay").textContent = "00:00:00";
@@ -305,7 +392,13 @@ Tea using Sugar Free Sweetener Tablets"
 					ExerciseRecords.map(Record => GetMonthValue(Record.Date))
 				)].sort().reverse();
 				MonthSelection.innerHTML = "";
-				Months.forEach( MonthValue =>
+				// Display all option
+				const AllOption = document.createElement("OPTION");
+				AllOption.value = "ALL";
+				AllOption.textContent = "Display all";
+				MonthSelection.appendChild(AllOption);
+				// Individual month options
+				Months.forEach(MonthValue =>
 				{
 					const Option = document.createElement("OPTION");
 					Option.value = MonthValue;
@@ -315,28 +408,46 @@ Tea using Sugar Free Sweetener Tablets"
 				const CurrentDate = new Date();
 				const CurrentMonth = CurrentDate.getFullYear() + "-" +
 					String(CurrentDate.getMonth() + 1).padStart(2, "0");
-				if( Months.includes(CurrentMonth) )
-				{
-					MonthSelection.value = CurrentMonth;
-				}
-				else if( 0 < Months.length )
-				{
-					MonthSelection.value = Months[0];
-				}
+				MonthSelection.value = CurrentMonth;
 			}
 			function DisplayData()
 			{
 				const SelectedMonth = document.getElementById("MonthSelection").value;
 				const TableBody = document.getElementById("ExerciseData");
-				const MonthlyRecords = ExerciseRecords
-					.filter(Record => GetMonthValue(Record.Date) === SelectedMonth)
-					.sort((A, B) => GetDateObject(B.Date) - GetDateObject(A.Date));
+				let MonthlyRecords = [];
+				if("ALL" === SelectedMonth)
+				{
+					const CurrentDate = new Date();
+					const CurrentMonth = CurrentDate.getFullYear() + "-" +
+						String(CurrentDate.getMonth() + 1).padStart(2, "0");
+
+					MonthlyRecords = ExerciseRecords.filter(Record =>
+						GetMonthValue(Record.Date) >= "2026-12" &&
+						GetMonthValue(Record.Date) <= CurrentMonth
+					);
+				}
+				else
+				{
+					MonthlyRecords = ExerciseRecords.filter(Record =>
+					{
+						const RecordMonth = GetMonthValue(Record.Date);
+
+						return RecordMonth >= "2026-12" &&
+							RecordMonth <= SelectedMonth;
+					});
+				}
+				// Sort records by date, newest first
+				MonthlyRecords.sort((A, B) =>
+					GetDateObject(B.Date) - GetDateObject(A.Date)
+				);
 				TableBody.innerHTML = "";
+				// Calculate total exercise time
 				const TotalSeconds = MonthlyRecords.reduce((Total, Record) =>
 				{
 					return Total + GetExerciseSeconds(Record.ExerciseTime).Maximum;
 				}, 0);
-				MonthlyRecords.forEach( Record =>
+				// Display exercise records
+				MonthlyRecords.forEach(Record =>
 				{
 					const Row = document.createElement("TR");
 					const Values = [
@@ -344,25 +455,34 @@ Tea using Sugar Free Sweetener Tablets"
 						Record.WalkingAM,
 						Record.WalkingPM,
 						Record.AlternateLegRaises,
+						Record.StandAlternateToeTouch,
 						Record.WashingCloth,
 						Record.ExerciseTime,
 						Record.Weight,
 						Record.Comments
 					];
-					Values.forEach( (Value, Index) =>
+					Values.forEach((Value, Index) =>
 					{
 						const Cell = document.createElement("TD");
 						Cell.valign = "top";
 						Cell.align = "right";
-						if( 4 === Index )
+						if(5 === Index)
 						{
-							Cell.style.backgroundColor = "#00ff00";
+							if("00:00:00" == Value)
+							{
+								Cell.style.backgroundColor = "red";
+							}
+							else
+							{
+								Cell.style.backgroundColor = "#00ff00";
+							}
+							Cell.style.color = "black";
 						}
-						if( ( 5 === Index || 6 === Index ) && "" !== Record.Weight )
+						if((5 === Index || 6 === Index) && "" !== Record.Weight)
 						{
 							Cell.className = "Weight";
 						}
-						if( 6 === Index )
+						if(6 === Index)
 						{
 							Cell.innerHTML = Value.replace(/\n/g, "<BR>");
 						}
@@ -374,21 +494,26 @@ Tea using Sugar Free Sweetener Tablets"
 					});
 					TableBody.appendChild(Row);
 				});
-				document.getElementById("TotalExerciseTime").textContent = FormatTime(TotalSeconds);
+				// Update total exercise time
+				document.getElementById("TotalExerciseTime").textContent =
+					FormatTime(TotalSeconds);
+				// Calculate average exercise time per day
 				CalculateExerciseTimePerDay();
-				if( 0 === MonthlyRecords.length )
+				// Display message when no records exist
+				if(0 === MonthlyRecords.length)
 				{
 					const Row = document.createElement("TR");
 					const Cell = document.createElement("TD");
-					Cell.colSpan = 7;
+					Cell.colSpan = 9;
 					Cell.align = "center";
-					Cell.textContent = "No records available for this month";
+					Cell.textContent = "No exercise records available";
 					Row.appendChild(Cell);
 					TableBody.appendChild(Row);
 				}
 			}
 			LoadMonths();
 			DisplayData();
+			document.getElementById("MonthSelection").addEventListener("change", DisplayData);
 			})();
 		</SCRIPT>
 		<TABLE border='1' style='width:100%;'>
@@ -398,7 +523,7 @@ Tea using Sugar Free Sweetener Tablets"
 				</TD>
 			</TR>
 			<TR>
-				<TD valign='top' align='left'>
+				<TD valign='top' align='left' style='width:119px;'>
 					Date
 				</TD>
 				<TD valign='top' align='left'>
@@ -410,7 +535,26 @@ Tea using Sugar Free Sweetener Tablets"
 			</TR>
 			<TR>
 				<TD valign='top' align='left'>
-					Mon 21-Dec-2026
+					Mon 28-Dec-2026<BR>
+					From Sun 13-Dec-2026<BR>
+					till Mon 28-Dec-2026<BR>
+					Exercise day count: <FONT color='red'><B><U>16 days</B></U></FONT>
+				</TD>
+				<TD valign='top' align='left'>
+					0.00<BR>
+					WEIGHT MACHINE AMOUNT: 1750.00 ರೂ/ரூ/₹ INR
+				</TD>
+				<TD valign='top' align='left'>
+					94.60 KG<BR>	
+					<IMG src='images/NMweight-28-Dec-2026-04-30-pm.jpg' style='width:20%;'>
+				</TD>
+			</TR>
+			<TR>
+				<TD valign='top' align='left'>
+					Mon 21-Dec-2026<BR>
+					From Sun 13-Dec-2026<BR>
+					till Mon 28-Dec-2026<BR>
+					Exercise day count: <FONT color='red'><B><U>09 days</B></U></FONT>
 				</TD>
 				<TD valign='top' align='left'>
 					01.00 KG<BR>
